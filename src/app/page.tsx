@@ -11,11 +11,11 @@ import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { PropertyDetailModal } from '@/components/PropertyDetailModal';
 import { BookingModal } from '@/components/BookingModal';
-import { OFFICIAL_LISTINGS, PropertyListing } from '@/lib/portfolioData';
+import { PropertyListing } from '@/lib/portfolioData';
 
 export default function HomePage() {
   const [activeSection, setActiveSection] = useState<string>('hero');
-  const [listings, setListings] = useState<PropertyListing[]>(OFFICIAL_LISTINGS);
+  const [listings, setListings] = useState<PropertyListing[]>([]);
   const [selectedProperty, setSelectedProperty] = useState<PropertyListing | null>(null);
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [bookingTopic, setBookingTopic] = useState<string | undefined>(undefined);
@@ -24,12 +24,12 @@ export default function HomePage() {
     fetch('/api/properties')
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data.listings) && data.listings.length > 0) {
+        if (Array.isArray(data.listings)) {
           setListings(data.listings);
         }
       })
       .catch(() => {
-        // Keep official static listings fallback
+        setListings([]);
       });
   }, []);
 
